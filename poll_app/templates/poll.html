@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ poll.question }} - Голосование</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ poll.question }}</h1>
+        
+        {% if total_votes > 0 %}
+            <p class="total-votes">Всего голосов: {{ total_votes }}</p>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('vote', poll_id=poll.id) }}">
+            <div class="options-list">
+                {% for option in options %}
+                    <label class="option-label">
+                        <input type="radio" name="option_id" value="{{ option.id }}" required>
+                        <span class="option-text">{{ option.option_text }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Голосовать</button>
+                <a href="{{ url_for('results', poll_id=poll.id) }}" class="btn btn-secondary">Показать результаты</a>
+            </div>
+        </form>
+        
+        <div class="poll-meta">
+            <small>Дата создания: {{ poll.created_at }}</small>
+        </div>
+        
+        <form method="POST" action="{{ url_for('delete_poll', poll_id=poll.id) }}" class="delete-form" onsubmit="return confirm('Вы уверены, что хотите удалить этот опрос?');">
+            <button type="submit" class="btn btn-danger">Удалить опрос</button>
+        </form>
+        
+        <div class="back-link">
+            <a href="{{ url_for('index') }}">← Вернуться к списку опросов</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система опросов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Опросы</h1>
+        
+        <a href="{{ url_for('create_poll') }}" class="btn btn-primary">Создать новый опрос</a>
+        
+        {% if polls %}
+            <div class="polls-list">
+                <h2>Все опросы</h2>
+                {% for poll in polls %}
+                    <div class="poll-card">
+                        <h3>{{ poll.question }}</h3>
+                        <p class="poll-date">Создан: {{ poll.created_at }}</p>
+                        <div class="poll-actions">
+                            <a href="{{ url_for('view_poll', poll_id=poll.id) }}" class="btn btn-secondary">Голосовать</a>
+                            <a href="{{ url_for('results', poll_id=poll.id) }}" class="btn btn-secondary">Результаты</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-polls">
+                <p>Опросов пока нет. Создайте первый опрос!</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

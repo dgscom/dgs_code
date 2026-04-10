@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание опроса</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Создать новый опрос</h1>
+        
+        <form method="POST" action="{{ url_for('create_poll') }}" id="pollForm">
+            <div class="form-group">
+                <label for="question">Вопрос:</label>
+                <input type="text" id="question" name="question" required placeholder="Введите ваш вопрос">
+            </div>
+            
+            <div class="form-group">
+                <label>Варианты ответов:</label>
+                <div id="options-container">
+                    <div class="option-input">
+                        <input type="text" name="options[]" placeholder="Вариант 1" required>
+                    </div>
+                    <div class="option-input">
+                        <input type="text" name="options[]" placeholder="Вариант 2" required>
+                    </div>
+                </div>
+                
+                <button type="button" onclick="addOption()" class="btn btn-secondary">+ Добавить вариант</button>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Создать опрос</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        let optionCount = 2;
+        
+        function addOption() {
+            optionCount++;
+            const container = document.getElementById('options-container');
+            const newOption = document.createElement('div');
+            newOption.className = 'option-input';
+            newOption.innerHTML = `
+                <input type="text" name="options[]" placeholder="Вариант ${optionCount}">
+                <button type="button" onclick="removeOption(this)" class="btn-remove">×</button>
+            `;
+            container.appendChild(newOption);
+        }
+        
+        function removeOption(button) {
+            const container = document.getElementById('options-container');
+            if (container.children.length > 2) {
+                button.parentElement.remove();
+            } else {
+                alert('Должно быть минимум 2 варианта ответа');
+            }
+        }
+    </script>
+</body>
+</html>
