@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowerShop - Заказ цветов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            color: #764ba2;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .qr-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 2px solid #eee;
+        }
+
+        .qr-title {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .order-code {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: #764ba2;
+            color: white;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+
+        .telegram-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .telegram-link:hover {
+            background: #0077b5;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌸 FlowerShop</h1>
+        <p>Лучшие цветы с доставкой на дом</p>
+    </header>
+
+    <div class="container">
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">🌹</div>
+                <div class="product-info">
+                    <h3 class="product-title">Красные Розы</h3>
+                    <p class="product-description">Классический букет из 15 красных роз. Идеально для романтического вечера.</p>
+                    <div class="product-price">3 500 ₽</div>
+                </div>
+                <div class="qr-section">
+                    <p class="qr-title">Отсканируйте для заказа:</p>
+                    <div class="qr-code" id="qr-1"></div>
+                    <div class="order-code">Код: FLOWER-001-RS</div>
+                    <a href="#" class="telegram-link" onclick="openTelegram('FLOWER-001-RS')">Заказать в Telegram</a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">🌷</div>
+                <div class="product-info">
+                    <h3 class="product-title">Тюльпаны Микс</h3>
+                    <p class="product-description">Яркий букет из 20 тюльпанов разных цветов. Весеннее настроение!</p>
+                    <div class="product-price">2 800 ₽</div>
+                </div>
+                <div class="qr-section">
+                    <p class="qr-title">Отсканируйте для заказа:</p>
+                    <div class="qr-code" id="qr-2"></div>
+                    <div class="order-code">Код: FLOWER-002-TM</div>
+                    <a href="#" class="telegram-link" onclick="openTelegram('FLOWER-002-TM')">Заказать в Telegram</a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">🌻</div>
+                <div class="product-info">
+                    <h3 class="product-title">Подсолнухи</h3>
+                    <p class="product-description">Солнечный букет из 10 крупных подсолнухов. Подарите тепло и радость!</p>
+                    <div class="product-price">2 200 ₽</div>
+                </div>
+                <div class="qr-section">
+                    <p class="qr-title">Отсканируйте для заказа:</p>
+                    <div class="qr-code" id="qr-3"></div>
+                    <div class="order-code">Код: FLOWER-003-SF</div>
+                    <a href="#" class="telegram-link" onclick="openTelegram('FLOWER-003-SF')">Заказать в Telegram</a>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">💐</div>
+                <div class="product-info">
+                    <h3 class="product-title">Полевой Букет</h3>
+                    <p class="product-description">Нежный букет из полевых цветов. Романтика и естественность.</p>
+                    <div class="product-price">1 900 ₽</div>
+                </div>
+                <div class="qr-section">
+                    <p class="qr-title">Отсканируйте для заказа:</p>
+                    <div class="qr-code" id="qr-4"></div>
+                    <div class="order-code">Код: FLOWER-004-WF</div>
+                    <a href="#" class="telegram-link" onclick="openTelegram('FLOWER-004-WF')">Заказать в Telegram</a>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image">🌺</div>
+                <div class="product-info">
+                    <h3 class="product-title">Пионы</h3>
+                    <p class="product-description">Роскошные пионы в нежных оттенках. Символ процветания и любви.</p>
+                    <div class="product-price">4 200 ₽</div>
+                </div>
+                <div class="qr-section">
+                    <p class="qr-title">Отсканируйте для заказа:</p>
+                    <div class="qr-code" id="qr-5"></div>
+                    <div class="order-code">Код: FLOWER-005-PN</div>
+                    <a href="#" class="telegram-link" onclick="openTelegram('FLOWER-005-PN')">Заказать в Telegram</a>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image">🌼</div>
+                <div class="product-info">
+                    <h3 class="product-title">Ромашки</h3>
+                    <p class="product-description">Простой и трогательный букет из ромашек. Чистота и искренность.</p>
+                    <div class="product-price">1 500 ₽</div>
+                </div>
+                <div class="qr-section">
+                    <p class="qr-title">Отсканируйте для заказа:</p>
+                    <div class="qr-code" id="qr-6"></div>
+                    <div class="order-code">Код: FLOWER-006-DS</div>
+                    <a href="#" class="telegram-link" onclick="openTelegram('FLOWER-006-DS')">Заказать в Telegram</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 FlowerShop. Все права защищены.</p>
+        <p>📞 +7 (999) 123-45-67 | 📧 info@flowershop.ru</p>
+    </footer>
+
+    <!-- QRCode.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        // Конфигурация Telegram
+        const TELEGRAM_USERNAME = 'flowershop_bot'; // Замените на ваш username или бот
+        
+        // Функция открытия Telegram с предзаполненным сообщением
+        function openTelegram(orderCode) {
+            const message = `Здравствуйте! Хочу заказать букет. Код заказа: ${orderCode}`;
+            const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?start=${encodeURIComponent(message)}`;
+            window.open(telegramUrl, '_blank');
+        }
+
+        // Генерация QR кодов для каждого товара
+        document.addEventListener('DOMContentLoaded', function() {
+            const products = [
+                { id: 'qr-1', code: 'FLOWER-001-RS' },
+                { id: 'qr-2', code: 'FLOWER-002-TM' },
+                { id: 'qr-3', code: 'FLOWER-003-SF' },
+                { id: 'qr-4', code: 'FLOWER-004-WF' },
+                { id: 'qr-5', code: 'FLOWER-005-PN' },
+                { id: 'qr-6', code: 'FLOWER-006-DS' }
+            ];
+
+            products.forEach(product => {
+                const qrContainer = document.getElementById(product.id);
+                const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?start=${encodeURIComponent(product.code)}`;
+                
+                QRCode.toCanvas(telegramUrl, {
+                    width: 130,
+                    margin: 1,
+                    color: {
+                        dark: '#764ba2',
+                        light: '#ffffff'
+                    }
+                }, function(error, canvas) {
+                    if (error) {
+                        console.error('Ошибка генерации QR:', error);
+                        return;
+                    }
+                    qrContainer.innerHTML = '';
+                    qrContainer.appendChild(canvas);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
