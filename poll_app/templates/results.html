@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты опроса</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ poll.question }}</h1>
+        
+        <p class="total-votes">Всего голосов: {{ total_votes }}</p>
+        
+        <div class="results-container">
+            {% for option in options %}
+                {% set percentage = 0 %}
+                {% if total_votes > 0 %}
+                    {% set percentage = (option.votes / total_votes * 100) | round(2) %}
+                {% endif %}
+                
+                <div class="result-item">
+                    <div class="result-header">
+                        <span class="option-text">{{ option.option_text }}</span>
+                        <span class="votes-count">{{ option.votes }} голосов ({{ percentage }}%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ percentage }}%"></div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="form-actions">
+            <a href="{{ url_for('view_poll', poll_id=poll.id) }}" class="btn btn-primary">Вернуться к голосованию</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">К списку опросов</a>
+        </div>
+        
+        <div class="api-info">
+            <h3>API endpoint:</h3>
+            <code>GET /poll/{{ poll.id }}/results</code>
+        </div>
+    </div>
+</body>
+</html>
